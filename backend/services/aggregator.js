@@ -81,7 +81,7 @@ async function filterAndScore(item) {
   const location = locationRank(item);
 
   // For official sources with India geo-coordinates, skip keyword check
-  const isOfficial = item.source_type === 'official';
+  const isOfficial = item.source_type === 'reliefweb';
   const hasIndiaGeo = item.latitude && item.longitude && isInIndiaBounds(Number(item.latitude), Number(item.longitude));
 
   if (!isOfficial && keywordMatches.length === 0) return null;
@@ -130,6 +130,10 @@ async function fetchReddit() {
   for (const url of REDDIT_FEEDS) {
     try {
       const res = await fetch(url, { headers: { 'User-Agent': 'crisisnet-local/1.0' } });
+      if (!res.ok) {
+        console.warn(`Reddit HTTP ${res.status} for ${url}`);
+        continue;
+      }
       const json = await res.json();
       if (json.data?.children) {
         json.data.children.forEach(child => {
@@ -138,7 +142,7 @@ async function fetchReddit() {
             title: post.title,
             summary: post.selftext ? post.selftext.substring(0, 240) : '',
             source_url: `https://reddit.com${post.permalink}`,
-            source_type: 'social',
+            source_type: 'reddit',
             source_name: `r/${post.subreddit}`,
             published_at: new Date(post.created_utc * 1000).toISOString(),
           });
@@ -181,7 +185,7 @@ async function fetchReliefWeb() {
           title: item.fields.name,
           summary: 'ReliefWeb disaster record for India',
           source_url: item.href,
-          source_type: 'official',
+          source_type: 'reliefweb',
           source_name: 'ReliefWeb',
           published_at: item.fields.date?.created || new Date().toISOString(),
         });
@@ -245,7 +249,7 @@ async function fetchGDACS() {
         title: item.title || `${disasterType} alert in ${locationName}`,
         summary: `${item.contentSnippet || item.description || ''}. ${severityText} ${populationText}`.trim(),
         source_url: item.link || `https://www.gdacs.org/`,
-        source_type: 'official',
+        source_type: 'reliefweb',
         source_name: 'GDACS',
         published_at: item.isoDate || item.pubDate || new Date().toISOString(),
         location_name: locationName,
@@ -301,7 +305,7 @@ async function fetchUSGSEarthquakes() {
           title: `M${mag.toFixed(1)} Earthquake — ${place}`,
           summary: `Magnitude ${mag.toFixed(1)} earthquake detected at depth ${(coords[2] || 0).toFixed(1)}km. ${props.tsunami ? '⚠️ Tsunami warning issued.' : ''}`,
           source_url: props.url || `https://earthquake.usgs.gov/earthquakes/eventpage/${props.ids}`,
-          source_type: 'official',
+          source_type: 'reliefweb',
           source_name: 'USGS',
           published_at: new Date(props.time).toISOString(),
           location_name: locationName,
