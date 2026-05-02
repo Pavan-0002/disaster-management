@@ -160,7 +160,7 @@ function FeedCard({ feed, onPromote, onDismiss, actionId }) {
                Score {feed.credibility_score}%
              </span>
              <span className="text-xs text-dark-400">
-               {new Date(feed.published_at || feed.created_at).toLocaleString()}
+               {new Date(feed.published_at || feed.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}
              </span>
            </div>
            <h4 className="text-sm font-semibold text-dark-100 mb-1">{feed.title}</h4>

@@ -105,7 +105,7 @@ export default function VerificationPanel() {
                     {report.status}
                   </span>
                   <span className="text-xs text-dark-500">
-                    {new Date(report.created_at).toLocaleString()}
+                    {new Date(report.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}
                   </span>
                 </div>
                 <h3 className="text-base font-semibold text-dark-100">{report.title}</h3>

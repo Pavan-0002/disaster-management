@@ -64,7 +64,7 @@ export default function DashboardIntel() {
             <div className="flex justify-between items-start mb-1 gap-2">
               <span className="text-[10px] font-bold text-accent uppercase tracking-wider truncate">{item.source_name}</span>
               <span className="text-[10px] text-dark-500 whitespace-nowrap">
-                {new Date(item.published_at || item.created_at).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
+                {new Date(item.published_at || item.created_at).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' })}
               </span>
             </div>
             <h4 className="text-xs font-medium text-dark-200 mb-1.5 line-clamp-2 group-hover:text-dark-100">{item.title}</h4>

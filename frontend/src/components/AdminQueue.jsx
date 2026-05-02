@@ -101,7 +101,7 @@ export default function AdminQueue() {
                         <span className="text-xs text-dark-400">AI {Math.round(report.ai_score)}%</span>
                       )}
                     </div>
-                    <p className="text-xs text-dark-500 mt-1">{new Date(report.created_at).toLocaleString()}</p>
+                    <p className="text-xs text-dark-500 mt-1">{new Date(report.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}</p>
                   </div>
                   <button
                     onClick={() => handleAction(report.id, 'verified')}
@@ -137,7 +137,7 @@ export default function AdminQueue() {
               {report.latitude && (
                 <p className="text-xs text-dark-500 mt-2">📍 {report.latitude?.toFixed(4)}, {report.longitude?.toFixed(4)}</p>
               )}
-              <p className="text-xs text-dark-500 mt-1">{new Date(report.created_at).toLocaleString()}</p>
+              <p className="text-xs text-dark-500 mt-1">{new Date(report.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}</p>
             </div>
             {report.media_url && (
               <a href={report.media_url} target="_blank" rel="noopener noreferrer" className="flex-shrink-0 ml-4">

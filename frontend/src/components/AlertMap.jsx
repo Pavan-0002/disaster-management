@@ -245,7 +245,7 @@ export default function AlertMap() {
                       </div>
                       <h4 style={{ fontSize: '13px', fontWeight: '700', color: '#f0f6fc', marginBottom: '4px' }}>{alert.title}</h4>
                       {alert.description && <p style={{ fontSize: '11px', color: '#8b949e', marginBottom: '6px' }}>{alert.description}</p>}
-                      <p style={{ fontSize: '10px', color: '#484f58' }}>{new Date(alert.created_at).toLocaleString()}</p>
+                      <p style={{ fontSize: '10px', color: '#484f58' }}>{new Date(alert.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}</p>
                     </div>
                   ))}
                 </div>
